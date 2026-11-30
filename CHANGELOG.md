@@ -3,6 +3,13 @@
 Every notable change to Ripae. Newest first. This file is also what the
 version badge in the corner of the site shows.
 
+## 0.3.8
+
+### Fixed
+- **The container image carries the right version.** The Ripae image was
+  tagged *0.2.0* no matter which release was inside it. It's now tagged
+  with the actual version, so you can tell which build you're running.
+
 ## 0.3.7
 
 ### Changed
