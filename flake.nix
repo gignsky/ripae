@@ -55,10 +55,14 @@
           }
         );
 
-        # `dockerTools.buildLayeredImage` -- the Nix path from §6.
+        # Single source of truth for the version: Cargo.toml (rf bumps it).
+        ripaeVersion = (pkgs.lib.importTOML ./Cargo.toml).package.version;
+
+        # `dockerTools.buildLayeredImage` -- the Nix path from §6. Tagged with
+        # the crate version; consumers read `imageFile.imageTag`, never hardcode.
         container = pkgs.dockerTools.buildLayeredImage {
           name = "ripae";
-          tag = "0.2.0";
+          tag = ripaeVersion;
           contents = [
             ripae
             pkgs.cacert
